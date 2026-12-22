@@ -1,14 +1,16 @@
 data:
-  raw_path: data/raw/transactions.csv
+  raw_path: data/raw/guillaume.txt
   processed_dir: data/processed
+  sep: ";"
+  decimal: ","
   target: FlagImpaye
   date_col: DateTransaction
   amount_col: Montant
-  # CodeDecision est connue après la transaction : interdite pour la prédiction
+  # Identifiants et CodeDecision (connue après la transaction) : hors prédiction
   drop_cols:
     - CodeDecision
     - ZIBZIN
-    - IDAvisAutorisAtionCheque
+    - IDAvisAutorisationCheque
   train_start: "2017-02-01"
   train_end: "2017-08-31"
   test_start: "2017-09-01"
