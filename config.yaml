@@ -1,0 +1,26 @@
+data:
+  raw_path: data/raw/transactions.csv
+  processed_dir: data/processed
+  target: FlagImpaye
+  date_col: DateTransaction
+  amount_col: Montant
+  # CodeDecision est connue après la transaction : interdite pour la prédiction
+  drop_cols:
+    - CodeDecision
+    - ZIBZIN
+    - IDAvisAutorisAtionCheque
+  train_start: "2017-02-01"
+  train_end: "2017-08-31"
+  test_start: "2017-09-01"
+  test_end: "2017-11-30"
+
+split:
+  # Validation temporelle à l'intérieur de l'apprentissage
+  val_start: "2017-08-01"
+
+mlflow:
+  experiment_name: fraude-cheques
+  tracking_uri: mlruns
+
+margin:
+  r: 0.05
