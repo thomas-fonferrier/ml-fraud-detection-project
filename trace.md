@@ -51,3 +51,57 @@ Une cellule compare enfin les `ZIBZIN` des transactions frauduleuses et des bonn
 - une partie des comptes frauduleux a aussi des transactions normales, et plusieurs comptes concentrent plusieurs fraudes
 
 Conclusion provisoire : le `ZIBZIN` brut n'est pas discriminant à lui seul. L'historique du compte, par exemple via `ZIBZIN_freq`, est plus informatif.
+
+
+## 4. Analyse exploratoire univariée
+
+L'analyse a été approfondie en comparant les transactions avec
+`FlagImpaye = 0` et `FlagImpaye = 1`, notamment à l'aide des moyennes,
+médianes, distributions et taux par groupes.
+
+### 4.1 Ancienneté du client (`D2CB`)
+
+`D2CB` correspond à la durée de connaissance du client par son
+identifiant bancaire, en jours, avec une durée plafonnée à deux ans pour
+des raisons légales.
+
+Les taux d'impayés calculés par tranche montrent une association entre
+faible ancienneté et taux d'impayés plus élevé :
+
+  Tranche de `D2CB`     Nombre de transactions   Taux d'impayés
+  ------------------- ------------------------ ----------------
+  (-1, 30\]                            861 400           1,07 %
+  (30, 90\]                            149 952           1,42 %
+  (90, 180\]                           208 956           0,90 %
+  (180, 365\]                          505 457           0,61 %
+  (365, 730\]                        2 105 340           0,33 %
+
+Le taux global est d'environ 0,61 %. Le taux est particulièrement élevé
+pour les clients connus depuis 30 à 90 jours (1,42 %), puis diminue
+globalement avec l'ancienneté. La relation n'est donc pas strictement
+décroissante sur les premières tranches.
+
+## 4.2 Variables de verifiances
+On remaque que le taux d'imapyé à l'air dêtre fortement liée au nombres de transactions réalisées la même journée. 
+
+# 5 Analyse bivariée
+Des analyses croisées ont été engagées afin d'étudier les taux d'impayés
+selon deux variables explicatives.
+
+Une fonction
+`analyse_bivariee(df, var_ligne, var_colonne, cible="FlagImpaye")` a été
+préparée pour automatiser ces analyses. Elle :
+
+-   regroupe les données selon deux variables ;
+-   calcule les effectifs, le nombre d'impayés, le taux et le lift ;
+-   construit une heatmap des taux ;
+-   affiche dans chaque cellule le taux d'impayés et l'effectif
+    correspondant ;
+-   retourne le tableau récapitulatif pour permettre un tri ou un
+    filtrage complémentaire.
+
+Cette fonction pourra être réutilisée pour d'autres croisements, par
+exemple `Montant` et `VerifianceCPT1`, ou `ScoringFP2` et `D2CB`, à
+condition de créer au préalable des tranches adaptées pour les variables
+numériques continues.
+
